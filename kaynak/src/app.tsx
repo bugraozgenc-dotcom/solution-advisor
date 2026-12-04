@@ -287,7 +287,7 @@ function webSpeech(): any {
 }
 
 const HERO_MARKERS: MarkerIn[] = [
-  { id: "mgs", kind: "mgs", co: "dt", n: 1 }, { id: "kamera", kind: "kamera", co: "dt", n: 2 }, { id: "gate", kind: "gate", co: "dt", n: 3 },
+  { id: "mik", kind: "mik", co: "dt", n: 1 }, { id: "kamera", kind: "kamera", co: "dt", n: 2 }, { id: "gate", kind: "gate", co: "dt", n: 3 },
   { id: "risk", kind: "risk", co: "osgb", n: 4 }, { id: "egitim", kind: "egitim", co: "osgb", n: 5 },
 ];
 
@@ -402,7 +402,7 @@ function Catalog({ cfg, pkg, toggle, open }: { cfg: Cfg; pkg: string[]; toggle: 
   return (
     <section>
       <h1 className="h1">Ürün ve hizmetler</h1>
-      <p className="lead">İlginizi çekenleri paketinize ekleyin. Eksik bilgiler ürün katalogları yüklendiğinde tamamlanacak.</p>
+      <p className="lead">İlginizi çekenleri paketinize ekleyin. Bilgiler ürün kataloglarından alınmıştır; teknik teklif keşif sonrası hazırlanır.</p>
       <div className="seg" role="tablist">{([["all", "Tümü"], ["dt", "Desecure Technology"], ["ds", "Desecure"], ["osgb", "DEOSGB"]] as const).map(([k, l]) => <button key={k} role="tab" aria-selected={f === k} className={f === k ? "on" : ""} onClick={() => setF(k)}>{l}</button>)}</div>
       <div className="cards">{list.map((it) => <Card key={it.id} item={it} inPkg={pkg.includes(it.id)} toggle={toggle} open={open} />)}</div>
     </section>
@@ -416,7 +416,7 @@ function ItemSheet({ item, cfg, inPkg, why, toggle, swap, pkg, onClose, open, sc
   const alts: Item[] = item.alts.map((id: string) => cfg.items.find((i: Item) => i.id === id && i.active)).filter(Boolean);
   return (
     <Sheet title={item.name} onClose={onClose} tall>
-      <div className="row"><CoTag co={item.co} />{item.src === "site" && <span className="srcnote">Web sitesinden özet</span>}{item.src === "genel" && <span className="srcnote">Genel tanım · demo</span>}</div>
+      <div className="row"><CoTag co={item.co} />{item.src === "katalog" && <span className="srcnote">Katalogdan</span>}{item.src === "site" && <span className="srcnote">Web sitesinden özet</span>}{item.src === "genel" && <span className="srcnote">Genel tanım · demo</span>}</div>
       {item.marker && scene ? (
         <div className="plate small"><IsoScene scene={scene} size={size} mini markers={[{ id: item.id, kind: item.marker, co: item.co, n: 1 }]} selected={item.id} /><p className="cap">Modeldeki temsili konumu. Ürün görseli katalogla eklenecek.</p></div>
       ) : <div className="ph"><Glyph id={item.id} marker={item.marker} co={item.co} big /><span>Temsili çizim. Ürün görseli katalogla eklenecek.</span></div>}
@@ -433,7 +433,7 @@ function ItemSheet({ item, cfg, inPkg, why, toggle, swap, pkg, onClose, open, sc
       {alts.length > 0 && <div className="alts"><h4>Alternatif çözümler</h4>{alts.map((a) => (
         <div key={a.id} className="alt"><button className="btn link" onClick={() => open(a.id)}>{a.name}</button>
           {inPkg && !pkg.includes(a.id) && <button className="btn ghost sm" onClick={() => { swap(item.id, a.id); open(a.id); }}>Bununla değiştir</button>}</div>))}
-        <p className="fine">Alternatifler arasındaki farklar ürün kataloğu yüklendiğinde burada gösterilecek.</p></div>}
+        <p className="fine">Hangisinin sahanıza uygun olduğu keşifte belirlenir.</p></div>}
       <div className="sheet-f"><button className={"btn grow " + (inPkg ? "ghost" : "primary")} onClick={() => toggle(item.id)}>{inPkg ? "Paketten çıkar" : "Pakete ekle"}</button></div>
     </Sheet>
   );

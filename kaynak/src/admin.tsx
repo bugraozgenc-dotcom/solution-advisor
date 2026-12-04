@@ -198,8 +198,8 @@ export function Admin({ cfg, setCfg, reqs, demo, reset, server, onStatus, onDele
 
           {mod === "kaynak" && <>
             <p className="fine">Danışman yalnızca onaylı kaynaklardaki bilgilere dayanarak yanıt verir. Onayı kaldırdığınız kaynak yanıtlarda kullanılmaz.</p>
-            {cfg.sources.map((s) => <div key={s.id} className="a-row"><div className="a-row-h"><div className="a-inline"><b>{s.title}</b><small>{s.builtin ? (s.id === "katalog-pdf" ? "Henüz yüklenmedi. Dosya yükleme sonraki aşamada eklenecek." : "Panel verisinden otomatik oluşur") : s.text.slice(0, 90)}</small></div>
-              {s.id !== "katalog-pdf" && <Toggle on={s.approved} set={(v) => upSrc(s.id, { approved: v })} label={s.title + " onaylı"} />}</div>
+            {cfg.sources.map((s) => <div key={s.id} className="a-row"><div className="a-row-h"><div className="a-inline"><b>{s.title}</b><small>{s.builtin ? (s.id === "katalog-pdf" ? s.text : "Panel verisinden otomatik oluşur") : s.text.slice(0, 90)}</small></div>
+              {<Toggle on={s.approved} set={(v) => upSrc(s.id, { approved: v })} label={s.title + " onaylı"} />}</div>
               {!s.builtin && <div className="a-edit"><F label="Başlık" value={s.title} onChange={(v) => upSrc(s.id, { title: v })} /><F area label="Onaylı metin" value={s.text} onChange={(v) => upSrc(s.id, { text: v })} /><button className="btn link danger" onClick={() => setCfg({ ...cfg, sources: cfg.sources.filter((x) => x.id !== s.id) })}>Kaynağı sil</button></div>}</div>)}
             <button className="btn ghost" onClick={() => setCfg({ ...cfg, sources: [...cfg.sources, { id: uid("n"), title: "Yeni bilgi notu", text: "", approved: false }] })}>Onaylı bilgi notu ekle</button>
           </>}

@@ -117,8 +117,8 @@ export function markerDef(kind: string, scene: string, size: number): { prims: P
     pin: [x, y, h + 0.3],
   });
   switch (kind) {
-    case "mgs": return mast(11, 1.2, 4, [box(10.55, 0.75, 0.9, 0.9, 0.45, "dt")]);
-    case "izci": return mast(11, 8.4, 2.8, [box(10.7, 8.1, 0.6, 0.6, 0.4, "dt")]);
+    case "mik": return mast(11, 1.2, 4, [box(10.55, 0.75, 0.9, 0.9, 0.45, "dt")]);
+    case "mid": return mast(11, 8.4, 2.8, [box(10.7, 8.1, 0.6, 0.6, 0.4, "dt")]);
     case "mia": return mast(1, 5.4, 3, [box(0.45, 4.9, 1.1, 1.5, 0.5, "dt"), box(0.75, 6.4, 0.5, 0.5, 0.12, "d")]);
     case "mas": return { prims: [box(10.75, 4.45, 0.5, 0.5, 1.5, "dt"), box(10.65, 4.35, 0.7, 0.7, 0.22, "d", { z: 1.5, ord: 15.9 })], pin: [11, 4.7, 1.75] };
     case "vision": return { prims: [box(8.7, 10.7, 0.5, 0.4, 1.3, "g"), box(8.66, 10.66, 0.58, 0.48, 0.34, "dt", { z: 1.3, ord: 19.9 })], pin: [8.95, 10.9, 1.7] };
@@ -132,9 +132,10 @@ export function markerDef(kind: string, scene: string, size: number): { prims: P
     };
     case "devriye": return {
       prims: [{ k: "path", pts: [[1.2, 9.8], [1.2, 1], [10.2, 1], [10.2, 9.8], [1.2, 9.8]] }, ...[[1.2, 1], [10.2, 1], [10.2, 9.8], [1.2, 9.8]].map(([x, y]) => ({ k: "dot", x, y })),
-        line([10.2, 9.8, 0], [10.2, 9.8, 0.75], { wd: 3.2, c: "#2A2022" }), box(10.06, 9.66, 0.28, 0.28, 0.26, "d", { z: 0.75, ord: 20.3 })],
-      pin: [10.2, 9.8, 1.05],
+],
+      pin: [10.2, 1, 0.3],
     };
+    case "bekci": return { prims: [box(3.3, 10.9, 0.42, 0.34, 0.95, "d"), box(3.36, 10.93, 0.3, 0.28, 0.3, "n", { z: 0.95, ord: 14.6 })], pin: [3.5, 11.05, 1.3] };
     case "kamera": {
       const pr: Prim[] = [];
       for (const [x, y, dx, dy] of [[0.5, 0.5, 1, 1], [11.5, 11.5, -1, -1], [0.5, 11.5, 1, -1]].slice(0, 2 + (size > 0 ? 1 : 0))) {
@@ -202,8 +203,8 @@ function draw(p: Prim, i: number): React.ReactNode {
       </g>
     );
   }
-  if (p.k === "path") return <polyline key={i} points={pts(p.pts.map((q: number[]) => P(q[0], q[1], 0.02)))} fill="none" stroke="#2A2022" strokeWidth={1.4} strokeDasharray="2 5" strokeLinecap="round" />;
-  if (p.k === "dot") { const [cx, cy] = P(p.x, p.y, 0.02); return <ellipse key={i} cx={cx} cy={cy} rx={5} ry={2.9} fill="#fff" stroke="#2A2022" strokeWidth={1.4} />; }
+  if (p.k === "path") return <polyline key={i} points={pts(p.pts.map((q: number[]) => P(q[0], q[1], 0.02)))} fill="none" stroke="#7A1128" strokeWidth={1.4} strokeDasharray="2 5" strokeLinecap="round" />;
+  if (p.k === "dot") { const [cx, cy] = P(p.x, p.y, 0.02); return <ellipse key={i} cx={cx} cy={cy} rx={5} ry={2.9} fill="#fff" stroke="#7A1128" strokeWidth={1.4} />; }
   if (p.k === "cone") {
     const L = 3.6, { x, y, dx, dy } = p;
     return <polygon key={i} points={pts([P(x, y), P(x + dx * L, y + dy * 0.6), P(x + dx * 0.6, y + dy * L)])} fill="#7A1128" opacity={0.1} />;
@@ -265,7 +266,20 @@ export function IsoScene(props: {
 const GLYPH: Record<string, () => Prim[]> = {
   kamera: () => [{ k: "cone", x: 0, y: 0, dx: 1, dy: 1 }, line([0, 0, 0], [0, 0, 2.2], { wd: 1.8 }), box(-0.25, -0.25, 0.75, 0.5, 0.34, "dt", { z: 2.2, ord: 1 })],
   devriye: () => [{ k: "path", pts: [[0, 0], [3, 0], [3, 2.4], [0, 2.4], [0, 0]] }, ...[[0, 0], [3, 0], [3, 2.4], [0, 2.4]].map(([x, y]) => ({ k: "dot", x, y })),
-    box(1.2, 0.9, 0.6, 0.45, 1.05, "d"), box(1.27, 0.92, 0.46, 0.42, 0.42, "n", { z: 1.05, ord: 3.5 })],
+    box(1.15, 1.0, 0.7, 0.14, 1.2, "d"), box(1.22, 1.14, 0.56, 0.03, 0.95, "dt", { z: 0.12, ord: 3.6 })],
+  bekci: () => [box(0, 0, 0.75, 0.55, 1.3, "d"), box(0.1, 0.05, 0.55, 0.45, 0.5, "n", { z: 1.3, ord: 2 }), box(0.05, 0.02, 0.65, 0.5, 0.14, "d", { z: 1.8, ord: 2.1 })],
+  izci: () => [box(0, 0, 2, 0.14, 1.35, "d"), box(0.12, 0.14, 1.76, 0.03, 1.05, "dt", { z: 0.15, ord: 1.5 }), box(2.4, 0.5, 0.6, 0.12, 1, "d")],
+  access: () => [box(0, 0, 0.4, 1.3, 1, "g"), box(1.5, 0, 0.4, 1.3, 1, "g"), line([0.4, 0.65, 0.7], [1.5, 0.65, 0.7], { wd: 3.2, c: "#7A1128" }), box(0.05, 1.3, 0.3, 0.08, 0.35, "dt", { z: 0.55, ord: 3 })],
+  one: () => [box(0, 0, 0.8, 0.4, 1.3, "d"), box(0.25, 0.4, 0.3, 0.05, 0.3, "dt", { z: 0.7, ord: 2 }), line([0.4, 0.2, 1.3], [0.4, 0.2, 1.75], { wd: 2 })],
+  oneosgb: () => [box(0, 0, 0.8, 0.4, 1.3, "d"), box(0.25, 0.4, 0.3, 0.05, 0.3, "y", { z: 0.7, ord: 2 }), line([0.4, 0.2, 1.3], [0.4, 0.2, 1.75], { wd: 2 })],
+  lidar: () => [{ k: "cone", x: 0, y: 0, dx: 1, dy: 1 }, { k: "cone", x: 0, y: 0, dx: -1, dy: 1 }, { k: "cone", x: 0, y: 0, dx: 1, dy: -1 }, line([0, 0, 0], [0, 0, 1.6], { wd: 2 }), box(-0.3, -0.3, 0.6, 0.6, 0.45, "d", { z: 1.6, ord: 1 })],
+  sensor: () => [box(0, 0, 0.7, 0.7, 0.25, "n"), box(0.2, 0.2, 0.3, 0.3, 0.1, "dt", { z: 0.25, ord: 0.9 }), box(1.4, 0.3, 0.7, 0.7, 0.25, "n"), box(1.6, 0.5, 0.3, 0.3, 0.1, "dt", { z: 0.25, ord: 2.7 }), box(0.5, 1.5, 0.7, 0.7, 0.25, "n"), box(0.7, 1.7, 0.3, 0.3, 0.1, "dt", { z: 0.25, ord: 2.9 })],
+  bulut: () => [{ k: "path", pts: [[0.4, 0.4], [2.2, 0.6], [1.1, 2.1], [0.4, 0.4]] }, box(0, 0, 0.8, 0.8, 0.9, "n", { win: 1 }), box(1.8, 0.2, 0.8, 0.8, 1.4, "n", { win: 1 }), box(0.7, 1.7, 0.8, 0.8, 0.7, "dt")],
+  saglik: () => [box(0, 0, 2.1, 1, 1, "n"), box(2.1, 0, 0.7, 1, 0.7, "y"), line([1.05, 1, 0.3], [1.05, 1, 0.8], { wd: 4, c: "#C99700" }), line([0.8, 1, 0.55], [1.3, 1, 0.55], { wd: 4, c: "#C99700" })],
+  ucgoz: () => [box(0, 0, 1.3, 0.12, 1.6, "n"), box(0.4, 0, 0.5, 0.16, 0.2, "y", { z: 1.5, ord: 1 }), line([0.25, 0.13, 1.15], [1.05, 0.13, 1.15], { wd: 2 }), line([0.25, 0.13, 0.8], [1.05, 0.13, 0.8], { wd: 2 }), line([0.25, 0.13, 0.45], [0.8, 0.13, 0.45], { wd: 2 })],
+  davranis: () => [box(0, 0.2, 0.45, 0.4, 1, "n"), box(0.8, 0, 0.45, 0.4, 1.3, "y"), box(1.6, 0.2, 0.45, 0.4, 1, "n")],
+  dijital: () => [box(0, 0, 2, 0.14, 1.35, "d"), box(0.12, 0.14, 1.76, 0.03, 1.05, "y", { z: 0.15, ord: 1.5 })],
+  taseron: () => [box(0, 0, 1.4, 1.2, 1.1, "n", { win: 1 }), box(1.9, 0.5, 0.8, 0.8, 0.6, "y"), line([1.4, 0.9, 0.2], [1.9, 0.9, 0.2], { wd: 2 })],
   risk: () => [flat(0, 0, 2.6, 2.2, "url(#hz)", { stroke: "#C99700" }), line([1.3, 1.1, 0], [1.3, 1.1, 1.3], { wd: 1.8 }), box(0.95, 1.05, 0.7, 0.1, 0.7, "y", { z: 1.1, ord: 3 })],
   aim: () => { const desk = box(0, 0, 2.4, 0.9, 0.6, "n"); return [...on(desk, box(0.15, 0.1, 0.95, 0.1, 0.75, "dt", { z: 0.6 }), box(1.3, 0.1, 0.95, 0.1, 0.75, "dt", { z: 0.6 })), box(0.85, 1.3, 0.7, 0.6, 0.45, "d")]; },
   uzman: () => { const brim = box(0, 0, 1.7, 1.7, 0.12, "y"); return on(brim, box(0.25, 0.25, 1.2, 1.2, 0.6, "y", { z: 0.12 }), box(0.72, 0.25, 0.26, 1.2, 0.12, "n", { z: 0.72 })); },
